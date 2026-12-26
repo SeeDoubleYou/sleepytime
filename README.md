@@ -7,7 +7,7 @@
 <p align="center">
   A sleep timer for Google TV, on the Netflix button of your remote.<br>
   <a href="https://seedoubleyou.dev/sleepytime/">Project page</a> ·
-  <a href="https://github.com/SeeDoubleYou/sleepytime/releases/latest">Download</a>
+  <a href="docs/download">Download</a>
 </p>
 
 ![The sleep timer panel over a video, with the options When this ends, 15, 30 and 60 minutes, and Custom time](docs/images/screen.png)
@@ -38,8 +38,7 @@ Sleepytime isn't in the Play Store, so you install it from a computer on the sam
    | Debian, Ubuntu | `sudo apt install adb` |
 
 3. **Download** `sleepytime.apk` and `install.ps1` (Windows) or `install.sh` (macOS, Linux) from the
-   [latest release](https://github.com/SeeDoubleYou/sleepytime/releases/latest). Put them in one folder and open a
-   terminal there.
+   [`docs/download`](docs/download). Put them in one folder and open a terminal there.
 
 4. **Pair your computer with the TV.** Under Wireless debugging, choose "Pair device with pairing code" and leave that
    screen open. Use the address and port it shows, then type the code:
@@ -97,10 +96,11 @@ You need JDK 17 or newer and the Android SDK.
 
 ```
 ./gradlew assembleDebug testDebugUnitTest
-scripts/install.sh 192.168.1.50:40271 app/build/outputs/apk/debug/app-debug.apk
+docs/download/install.sh 192.168.1.50:40271 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The tests also save pictures of the panel in `app/build/screenshots`. The project page is plain HTML in `docs`.
+The tests also save pictures of the panel in `app/build/screenshots`. The project page is plain HTML in `docs`, and
+`docs/download` holds the version that people install.
 
 ---
 
