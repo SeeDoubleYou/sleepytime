@@ -108,6 +108,20 @@ docs/download/install.sh 192.168.1.50:40271 app/build/outputs/apk/debug/app-debu
 The tests also save pictures of the panel in `app/build/screenshots`. The project page is plain HTML in `docs`, and
 `docs/download` holds the version that people install.
 
+## Publish a version
+
+Android only updates an app with a version signed by the same key. Published versions use a private key that isn't in
+this repository, so a build of your own can't replace a downloaded one without uninstalling it first.
+
+With the key at hand, raise `versionCode` and `versionName` in `app/build.gradle.kts` and run:
+
+```
+SLEEPYTIME_SIGNING=/path/to/signing.properties ./gradlew assembleRelease
+cp app/build/outputs/apk/release/app-release.apk docs/download/sleepytime.apk
+```
+
+`signing.properties` holds `storeFile` (relative to that file), `password` and `alias`.
+
 ---
 
 Not affiliated with Google or Netflix.

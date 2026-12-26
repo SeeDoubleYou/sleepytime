@@ -1,8 +1,14 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+/** The signing properties and the folder that they are in, or null when this machine doesn't have the key. */
+val signing = providers.environmentVariable("SLEEPYTIME_SIGNING").orNull?.let(::File)?.let { file ->
+    Properties().apply { file.inputStream().use(::load) } to file.parentFile
 }
 
 android {
@@ -13,14 +19,25 @@ android {
         applicationId = "dev.seedoubleyou.sleepytime"
         minSdk = 28
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.2.1"
     }
 
     signingConfigs {
-        // Kept in the repository so that a build from any machine can update the installed app.
-        getByName("debug") {
-            storeFile = file("debug.keystore")
+        // The key for published versions is not in the repository. See "Publish a version" in the README.
+        signing?.let { (properties, folder) ->
+            create("release") {
+                storeFile = folder.resolve(properties.getProperty("storeFile"))
+                storePassword = properties.getProperty("password")
+                keyAlias = properties.getProperty("alias")
+                keyPassword = properties.getProperty("password")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
