@@ -1,8 +1,8 @@
 # Installs Sleepytime on a Google TV device and gives it the access it needs.
-# Usage: .\scripts\install.ps1 -Device 192.168.1.50:5555 [-Apk path\to\sleepytime.apk]
+# Usage: .\install.ps1 -Device 192.168.1.50:40271 [-Apk path\to\app.apk]
 param(
     [Parameter(Mandatory = $true)][string]$Device,
-    [string]$Apk = "app\build\outputs\apk\debug\app-debug.apk"
+    [string]$Apk = "sleepytime.apk"
 )
 $ErrorActionPreference = "Stop"
 
@@ -33,4 +33,4 @@ Invoke-Adb -s $Device shell settings put secure enabled_accessibility_services (
 Invoke-Adb -s $Device shell settings put secure accessibility_enabled 1 | Out-Null
 Invoke-Adb -s $Device shell cmd notification allow_listener $listener | Out-Null
 
-Write-Host "Done. Press the Netflix button to open the sleep timer."
+Write-Host "Done. Press the Netflix button to open the sleep timer. Open Sleepytime on the TV to choose another button."

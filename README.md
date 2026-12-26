@@ -1,51 +1,113 @@
-# Sleepytime
+<p align="center">
+  <img src="docs/logo.svg" width="96" alt="">
+</p>
 
-A sleep timer for Google TV. The Netflix button on the remote opens a panel on the right of the screen, on top of
-whatever is playing:
+<h1 align="center">Sleepytime</h1>
 
-- **When this ends** sleeps at the end of the current video or movie
-- **15, 30 or 60 minutes**, a list you can change in the app
-- **Custom time**, set with the arrows on the remote
-- **Cancel timer**, while one is running
+<p align="center">
+  A sleep timer for Google TV, on the remote button you never use.<br>
+  <a href="https://seedoubleyou.dev/sleepytime/">Project page</a> ·
+  <a href="docs/download">Download</a>
+</p>
 
-Sleeping is the same as a short press on the power button. The TV turns off too if HDMI-CEC is on. Ten seconds before
-that a small notice appears, and any button on the remote cancels it.
+![The sleep timer panel over a video, with the options When this ends, 15, 30 and 60 minutes, and Custom time](docs/images/screen.png)
+
+Press the Netflix button, or any other button you choose, while you're watching. A panel slides in from the right:
+
+- **When this ends** turns the TV off at the end of the current video or movie.
+- **15, 30 or 60 minutes** is a list you can change in the app.
+- **Custom time** is set with the arrows on the remote.
+- **Cancel timer** appears while a timer is running.
+
+The Chromecast goes to sleep as if you pressed the power button, and the TV turns off with it over HDMI-CEC. A small
+notice counts down the last ten seconds, and any button cancels it.
 
 ## Install
 
-You need `adb` on your computer (Windows: `winget install Google.PlatformTools`).
+Sleepytime isn't in the Play Store, so you install it from a computer on the same network as the TV.
 
-1. On the TV, open Settings > System > About and press OK on "Android TV OS build" seven times.
-2. In Settings > System > Developer options, turn on USB debugging (or Wireless debugging).
-3. Find the IP address in Settings > Network & Internet.
-4. Run the script, and accept the question that appears on the TV:
+1. **Turn on Wireless debugging on the TV.** Go to Settings > System > About and press OK on the build number seven
+   times. Then turn on Wireless debugging in Settings > System > Developer options.
+
+2. **Install Google's platform tools on your computer.**
+
+   | System | Command |
+   | --- | --- |
+   | Windows | `winget install Google.PlatformTools`, then open a new terminal |
+   | macOS | `brew install --cask android-platform-tools` |
+   | Debian, Ubuntu | `sudo apt install adb` |
+
+3. **Download** `sleepytime.apk` and `install.ps1` (Windows) or `install.sh` (macOS, Linux) from the
+   [`docs/download`](docs/download). Put them in one folder and open a terminal there.
+
+4. **Pair your computer with the TV.** Under Wireless debugging, choose "Pair device with pairing code" and leave that
+   screen open. Use the address and port it shows, then type the code:
 
    ```
-   .\scripts\install.ps1 -Device 192.168.1.50:5555 -Apk sleepytime.apk
+   adb pair 192.168.1.50:37123
    ```
 
-   On macOS and Linux: `scripts/install.sh 192.168.1.50:5555 sleepytime.apk`
+5. **Install the app.** Go back one step on the TV. The Wireless debugging screen shows a different port, which is the
+   one you need now.
 
-With Wireless debugging, first run `adb pair <ip:port>` with the code from the TV, and use the port it shows.
+   ```
+   powershell -ExecutionPolicy Bypass -File install.ps1 -Device 192.168.1.50:40271
+   ```
 
-Open Sleepytime on the TV to change the times or to pick another button. Turn debugging off again when you are done.
+   ```
+   bash install.sh 192.168.1.50:40271
+   ```
 
-## Access it asks for
+6. **Press the Netflix button.** You can turn Wireless debugging off again.
+
+To update, run step 5 with the new files. Your settings stay as they are.
+
+## Choose your button
+
+Open Sleepytime on the TV, select "Button that opens the sleep timer", and press the button you want to use. Its old job
+is then switched off. The arrows, OK, Back, Home, power and volume can't be chosen.
+
+You can change the list of times in the same place.
+
+## If something doesn't work
+
+- **The TV stays on:** turn on HDMI-CEC on both the Chromecast and the TV. TV makers call it Anynet+, Bravia Sync,
+  Simplink and so on.
+- **The button still opens its own app:** check that "Remote button and sleep" is on in the app. Another app that remaps buttons may
+  also be taking it. You can choose a different button in the app.
+- **Pairing hangs:** close the code screen on the TV, open it again and use the new code and port.
+
+Sleepytime is made for and used on the Chromecast with Google TV, running Android 14. Other Google TV and Android TV
+devices with Android 9 or newer haven't been tried.
+
+## The access it needs
 
 - **Accessibility service**: receives the remote's buttons, draws the panel and puts the device to sleep. It can't read
   the screen.
 - **Notification access**: Android only shares what is playing with apps that have this. Notifications are not read.
 
-The app has no internet permission.
+The app has no internet permission. The install script turns both kinds of access on.
 
 ## How "When this ends" works
 
 It follows the media session of the app that is playing. If the app shares the length of the video, the device sleeps
-at the last second. Some apps, Netflix among them, share only the position. There the end is inferred from playback that
-stops, starts over, or stays paused for a minute without a button being pressed. If you pick something else yourself,
-the timer follows that instead. The rules are in `ContentEndDetector.kt`.
+at the last second. Some apps share only the position, and Netflix is reported to be one of them. There the end is
+inferred from playback that stops, starts over, or stays paused for a minute without a button being pressed. If you pick
+something else yourself, the timer follows that instead. The rules are in
+[`ContentEndDetector.kt`](app/src/main/java/dev/seedoubleyou/sleepytime/ContentEndDetector.kt).
 
-## Build
+## Build it yourself
 
-`./gradlew assembleDebug testDebugUnitTest` needs JDK 17 or newer and the Android SDK. The tests also save pictures of
-the panel in `app/build/screenshots`.
+You need JDK 17 or newer and the Android SDK.
+
+```
+./gradlew assembleDebug testDebugUnitTest
+docs/download/install.sh 192.168.1.50:40271 app/build/outputs/apk/debug/app-debug.apk
+```
+
+The tests also save pictures of the panel in `app/build/screenshots`. The project page is plain HTML in `docs`, and
+`docs/download` holds the version that people install.
+
+---
+
+Not affiliated with Google or Netflix.

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleepytime, a sleep timer for Google TV</title>
+  <meta name="description" content="Press a button of your choice on the Google TV remote, pick a time or the end of the video, and the TV turns itself off.">
+  <link rel="canonical" href="https://seedoubleyou.dev/sleepytime/">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="images/touch-icon.png">
+  <meta name="theme-color" content="#0d1014">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seedoubleyou.dev/sleepytime/">
+  <meta property="og:title" content="Sleepytime, a sleep timer for Google TV">
+  <meta property="og:description" content="Press a button of your choice on the remote, pick a time or the end of the video, and the TV turns itself off.">
+  <meta property="og:image" content="https://seedoubleyou.dev/sleepytime/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20,14.5A8.5,8.5 0 1,1 9.5,4A7,7 0 0,0 20,14.5z"/></symbol>
+    <symbol id="icon-timer" viewBox="0 0 24 24"><path d="M12,5.5a8,8 0 1,0 0,16a8,8 0 1,0 0,-16zM12,9.5v4l2.5,1.5M9.5,2.5h5"/></symbol>
+    <symbol id="icon-end" viewBox="0 0 24 24"><path d="M5,5l10,7l-10,7zM19,5v14"/></symbol>
+    <symbol id="icon-cancel" viewBox="0 0 24 24"><path d="M12,3.5a8.5,8.5 0 1,0 0,17a8.5,8.5 0 1,0 0,-17zM9,9l6,6M15,9l-6,6"/></symbol>
+    <symbol id="icon-custom" viewBox="0 0 24 24"><path d="M4,8h9M17,8h3M15,6a2,2 0 1,0 0,4a2,2 0 1,0 0,-4zM4,16h3M11,16h9M9,14a2,2 0 1,0 0,4a2,2 0 1,0 0,-4z"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M6,15l6,-6l6,6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M6,9l6,6l6,-6"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="M15,6l-6,6l6,6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="M9,6l6,6l-6,6"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M19,12h-14M11,6l-6,6l6,6"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="logo.svg" alt="">Sleepytime</a>
+      <a href="https://github.com/SeeDoubleYou/sleepytime">GitHub</a>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>A sleep timer on the button you never use</h1>
+        <p>Sleepytime opens over whatever you’re watching on Google TV. Choose which button on the remote opens it, pick a time or the end of the video, and the TV turns itself off.</p>
+        <div class="actions">
+          <a class="button main" href="#setup">Set it up</a>
+          <a class="button" href="download/sleepytime.apk" download>Download the app</a>
+        </div>
+      </div>
+
+      <div class="demo" role="group" aria-label="Try the sleep timer">
+        <div class="tv">
+          <div class="screen">
+            <svg class="scene" viewBox="0 0 960 540" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3a63"/><stop offset=".45" stop-color="#8d5f7f"/><stop offset=".68" stop-color="#e9a07c"/></linearGradient>
+                <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b87a78"/><stop offset=".35" stop-color="#5a4f77"/><stop offset="1" stop-color="#262a48"/></linearGradient>
+                <linearGradient id="light"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path fill="url(#sky)" d="M0,0h960v380h-960z"/>
+              <circle cx="560" cy="352" r="46" fill="#ffd9a3"/>
+              <path fill="url(#sea)" d="M0,368h960v172h-960z"/>
+              <path stroke="#ffd9a3" stroke-width="4" stroke-linecap="round" opacity=".7" d="M516,384h88M530,398h60M544,412h52M536,428h36"/>
+              <g class="beam"><path fill="url(#light)" d="M254,262L900,170V330z"/></g>
+              <path fill="#2b2947" d="M0,372C70,352 150,356 196,378C250,366 330,384 372,424C402,452 360,500 330,540H0z"/>
+              <path fill="#f3e6da" d="M238,280h32l12,106h-56z"/>
+              <path fill="#c65f55" d="M235,306h38l3,26h-44zM230,354h48l3.500,32h-55z"/>
+              <path fill="#2b2947" d="M232,274h44v7h-44zM238,250h32v-4l-16,-14l-16,14z"/>
+              <path fill="#ffe9b8" d="M241,250h26v24h-26z"/>
+              <path fill="#f3e6da" d="M560,452l0,-62l34,62zM553,452v-48l-22,48z"/>
+              <path fill="#2b2947" d="M522,458h82l-12,16h-58z"/>
+            </svg>
+            <div class="panel">
+              <div class="panel-title"><svg class="icon"><use href="#icon-moon"/></svg>Sleep timer</div>
+              <div class="panel-status">No timer set</div>
+              <ul class="options">
+                <li class="selected"><svg class="icon"><use href="#icon-end"/></svg><span>When this ends<small>24:10 left</small></span></li>
+                <li><svg class="icon"><use href="#icon-timer"/></svg><span>15 minutes</span></li>
+                <li><svg class="icon"><use href="#icon-timer"/></svg><span>30 minutes</span></li>
+                <li><svg class="icon"><use href="#icon-timer"/></svg><span>60 minutes</span></li>
+                <li><svg class="icon"><use href="#icon-custom"/></svg><span>Custom time</span></li>
+              </ul>
+              <div class="picker" hidden>
+                <svg class="icon"><use href="#icon-up"/></svg>
+                <b>45 minutes</b>
+                <svg class="icon"><use href="#icon-down"/></svg>
+                <span>Press OK to start</span>
+              </div>
+            </div>
+            <div class="notice" hidden><span></span><small>Press any button to stay awake</small></div>
+          </div>
+          <i class="led"></i>
+        </div>
+
+        <div class="remote">
+          <div class="pad">
+            <button class="up" data-key="up" aria-label="Up"><svg><use href="#icon-up"/></svg></button>
+            <button class="left" data-key="left" aria-label="Left"><svg><use href="#icon-left"/></svg></button>
+            <button class="ok" data-key="ok">OK</button>
+            <button class="right" data-key="right" aria-label="Right"><svg><use href="#icon-right"/></svg></button>
+            <button class="down" data-key="down" aria-label="Down"><svg><use href="#icon-down"/></svg></button>
+          </div>
+          <button class="key" data-key="back" aria-label="Back"><svg><use href="#icon-back"/></svg></button>
+          <button class="key shortcut" data-key="shortcut" aria-label="Your chosen button, opens the sleep timer"><svg><use href="#icon-moon"/></svg></button>
+        </div>
+      </div>
+      <p class="hint" aria-live="polite"></p>
+
+      <section>
+        <h2>Fall asleep, the TV follows</h2>
+        <div class="features">
+          <div>
+            <h3>Stops when the video does</h3>
+            <p>Choose “When this ends” and the TV turns off at the end of the video or movie, before the next one starts. Skip or rewind and it moves along.</p>
+          </div>
+          <div>
+            <h3>Or after a set time</h3>
+            <p>15, 30 and 60 minutes are ready to pick. Change that list in the app, or set any other time with the arrows on the remote.</p>
+          </div>
+          <div>
+            <h3>Turns the TV off too</h3>
+            <p>The Chromecast goes to sleep and takes the TV with it over HDMI-CEC, just like the power button on the remote.</p>
+          </div>
+          <div>
+            <h3>Asks before it sleeps</h3>
+            <p>A small notice counts down the last 10 seconds. Still watching? Any button cancels the timer.</p>
+          </div>
+          <div>
+            <h3>You choose the button</h3>
+            <p>It starts out on the Netflix button. Prefer YouTube, or another button? Pick it in the app by pressing it once. Its old job is then switched off.</p>
+          </div>
+          <div>
+            <h3>Keeps to itself</h3>
+            <p>No account, no ads, and no internet permission. It can’t send anything anywhere.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <div class="setup-head">
+          <div>
+            <h2>Set it up</h2>
+            <p>Sleepytime isn’t in the Play Store, so you install it from a computer on the same network as the TV. You only do this once.</p>
+          </div>
+          <div class="systems" role="radiogroup" aria-label="Your computer">
+            <label><input type="radio" name="system" value="windows" checked><span>Windows</span></label>
+            <label><input type="radio" name="system" value="unix"><span>macOS or Linux</span></label>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li><div>
+            <h3>Turn on Wireless debugging on the TV</h3>
+            <p>Go to <strong>Settings › System › About</strong> and press OK on the build number seven times. Then open <strong>Settings › System › Developer options</strong> and turn on <strong>Wireless debugging</strong>.</p>
+          </div></li>
+          <li><div>
+            <h3>Install Google’s platform tools on your computer</h3>
+            <div class="for-windows">
+              <p>Open a terminal and run this. Close the terminal and open a new one afterwards.</p>
+              <div class="code"><pre><code>winget install Google.PlatformTools</code></pre><button class="copy" type="button">Copy</button></div>
+            </div>
+            <div class="for-unix">
+              <p>With Homebrew on a Mac. On Debian and Ubuntu, use <code>sudo apt install adb</code>.</p>
+              <div class="code"><pre><code>brew install --cask android-platform-tools</code></pre><button class="copy" type="button">Copy</button></div>
+            </div>
+          </div></li>
+          <li><div>
+            <h3>Download two files</h3>
+            <p class="for-windows">Get <a href="download/sleepytime.apk" download>sleepytime.apk</a> and <a href="download/install.ps1" download>install.ps1</a>, put them in the same folder, and open a terminal there.</p>
+            <p class="for-unix">Get <a href="download/sleepytime.apk" download>sleepytime.apk</a> and <a href="download/install.sh" download>install.sh</a>, put them in the same folder, and open a terminal there.</p>
+          </div></li>
+          <li><div>
+            <h3>Pair your computer with the TV</h3>
+            <p>Under Wireless debugging, choose <strong>Pair device with pairing code</strong> and leave that screen open. Run this with the address and port it shows, then type the code.</p>
+            <div class="code"><pre><code>adb pair 192.168.1.50:37123</code></pre><button class="copy" type="button">Copy</button></div>
+          </div></li>
+          <li><div>
+            <h3>Install Sleepytime</h3>
+            <p>Go back one step on the TV. The Wireless debugging screen shows the same address with <strong>a different port</strong>. Use that one here.</p>
+            <div class="code for-windows"><pre><code>powershell -ExecutionPolicy Bypass -File install.ps1 -Device 192.168.1.50:40271</code></pre><button class="copy" type="button">Copy</button></div>
+            <div class="code for-unix"><pre><code>bash install.sh 192.168.1.50:40271</code></pre><button class="copy" type="button">Copy</button></div>
+            <p>The script installs the app and turns on the two kinds of access it needs.</p>
+          </div></li>
+          <li><div>
+            <h3>Press the Netflix button</h3>
+            <p>The panel slides in from the right. You can turn Wireless debugging off again.</p>
+          </div></li>
+          <li><div>
+            <h3>Choose your own button, if you like</h3>
+            <p>Open <strong>Sleepytime</strong> on the TV and select <strong>Button that opens the sleep timer</strong>. Then press the button you want to use. The arrows, OK, Back, Home, power and volume keep their own job. You can change the times in the same place.</p>
+          </div></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Good to know</h2>
+        <div class="questions">
+          <details>
+            <summary>The Chromecast sleeps, but the TV stays on</summary>
+            <p>Turn on HDMI-CEC on both the Chromecast and the TV. TV makers have their own names for it, such as Anynet+, Bravia Sync or Simplink.</p>
+          </details>
+          <details>
+            <summary>My button still opens its own app</summary>
+            <p>Check that “Remote button and sleep” is on in the Sleepytime app. Another app that remaps buttons may also be taking it. If it keeps happening, choose a different button in the app.</p>
+          </details>
+          <details>
+            <summary>How exact is “When this ends”?</summary>
+            <p>That depends on the app that is playing. If it shares the length of the video, the TV turns off at the last second. Netflix is reported not to, and then Sleepytime works it out: playback that stops, starts over, or stays paused for a minute without anyone pressing a button. The panel shows “Estimated” when that is the case.</p>
+          </details>
+          <details>
+            <summary>Why does it need accessibility and notification access?</summary>
+            <p>Accessibility lets it notice the button, show the panel over other apps and put the device to sleep. It can’t read the screen. Notification access is how Android lets an app see what is playing and for how long. Sleepytime doesn’t read your notifications.</p>
+          </details>
+          <details>
+            <summary>Which devices does it work on?</summary>
+            <p>It’s made for and used on the Chromecast with Google TV, running Android 14. Other Google TV and Android TV devices with Android 9 or newer may work too, but haven’t been tried. If their remote has no Netflix button, choose another one in the app.</p>
+          </details>
+          <details>
+            <summary>How do I update it?</summary>
+            <p>Download the new files, turn on Wireless debugging and run the install command again. Your settings stay as they are.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Not affiliated with Google or Netflix.</span>
+      <a href="https://github.com/SeeDoubleYou/sleepytime">Source on GitHub</a>
+      <a href="https://seedoubleyou.dev/">seedoubleyou.dev</a>
+    </footer>
+  </div>
+</body>
+</html>

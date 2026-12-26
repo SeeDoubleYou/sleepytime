@@ -156,12 +156,35 @@ class SleepServiceTest {
     }
 
     @Test
-    fun `another button can be learned`() {
-        var learned = 0
-        service.learnKey = { learned = it }
+    fun `another button can be chosen in the settings`() {
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val root = activity.window.decorView
+        find(root, "Netflix button\nPress OK to choose another button").performClick()
+        assertTrue(texts(root).any { it.startsWith("Now press the button") })
         assertFalse(press(KeyEvent.KEYCODE_DPAD_DOWN))
+        assertFalse(press(KeyEvent.KEYCODE_UNKNOWN))
         assertTrue(press(KeyEvent.KEYCODE_BUTTON_3))
-        assertEquals(KeyEvent.KEYCODE_BUTTON_3, learned)
+        find(root, "YouTube button\nPress OK to choose another button")
+        activity.finish()
+
+        val open = windows().size
+        assertFalse(press(NETFLIX))
+        assertEquals(open, windows().size)
+        assertTrue(press(KeyEvent.KEYCODE_BUTTON_3))
+        assertEquals(open + 1, windows().size)
+    }
+
+    @Test
+    fun `back keeps the current button`() {
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val root = activity.window.decorView
+        find(root, "Netflix button\nPress OK to choose another button").performClick()
+        assertFalse(press(KeyEvent.KEYCODE_BACK))
+        @Suppress("DEPRECATION")
+        activity.onBackPressed()
+        assertFalse(activity.isFinishing)
+        assertFalse(press(KeyEvent.KEYCODE_BUTTON_3))
+        assertEquals(NETFLIX, Preferences(activity).shortcutKeyCode)
     }
 
     @Test

@@ -26,8 +26,9 @@ class Preferences(context: Context) {
         set(value) = store.edit().putInt(KEY_SHORTCUT, value).apply()
 
     companion object {
-        /** What the Netflix button sends on the Chromecast with Google TV remote. */
+        /** What the app buttons send on the Chromecast with Google TV remote. */
         const val NETFLIX_KEY_CODE = KeyEvent.KEYCODE_BUTTON_4
+        const val YOUTUBE_KEY_CODE = KeyEvent.KEYCODE_BUTTON_3
         const val MAX_MINUTES = 600
         val DEFAULT_DURATIONS = listOf(15, 30, 60)
 
