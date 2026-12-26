@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Sleepytime</string>
+    <string name="accessibility_description">Lets a button on the remote open the sleep timer, and lets the timer put the device to sleep. It does not read what is on the screen.</string>
+
+    <string name="panel_title">Sleep timer</string>
+    <string name="status_off">No timer set</string>
+    <string name="status_countdown">Sleeping in %1$s</string>
+    <string name="status_end">Sleeping when this ends</string>
+    <string name="cancel_timer">Cancel timer</string>
+    <string name="end_of_content">When this ends</string>
+    <string name="end_nothing_playing">Nothing is playing</string>
+    <string name="end_needs_access">Needs media access, open settings</string>
+    <string name="end_estimated">Estimated, this app hides the length</string>
+    <string name="end_remaining">%1$s left</string>
+
+    <string name="notice">Going to sleep in %1$d</string>
+    <string name="notice_hint">Press any button to stay awake</string>
+
+    <string name="settings_setup">Setup</string>
+    <string name="settings_button_access">Remote button and sleep</string>
+    <string name="settings_media_access">Media access, for \"When this ends\"</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off, press to open system settings</string>
+    <string name="open_settings_failed">This device has no screen for that. Use the install script instead.</string>
+    <string name="settings_shortcut">Shortcut button</string>
+    <string name="shortcut_netflix">Netflix button</string>
+    <string name="shortcut_learn">Press the button you want to use, or Back to stop</string>
+    <string name="shortcut_needs_service">Turn on \"Remote button and sleep\" first</string>
+    <string name="settings_durations">Timer options</string>
+    <string name="add_duration">Add option</string>
+    <string name="remove">Remove</string>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+</resources>
