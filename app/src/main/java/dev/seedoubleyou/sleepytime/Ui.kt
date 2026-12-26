@@ -12,6 +12,11 @@ fun View.roundedBackground(color: Int) = GradientDrawable().apply {
     cornerRadius = dp(8).toFloat()
 }
 
+fun TextView.setIcon(icon: Int) {
+    setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0)
+    compoundDrawablePadding = dp(16)
+}
+
 fun Context.text(size: Float, color: Int) = TextView(this).apply {
     textSize = size
     setTextColor(getColor(color))

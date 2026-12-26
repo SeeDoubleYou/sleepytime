@@ -98,11 +98,12 @@ class SleepService : AccessibilityService() {
             return false
         }
         when (key) {
-            KeyEvent.KEYCODE_DPAD_UP -> open.move(-1)
-            KeyEvent.KEYCODE_DPAD_DOWN -> open.move(1)
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> open.runSelected()
-            KeyEvent.KEYCODE_BACK -> closePanel()
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> Unit
+            KeyEvent.KEYCODE_DPAD_UP -> open.up()
+            KeyEvent.KEYCODE_DPAD_DOWN -> open.down()
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> open.confirm()
+            KeyEvent.KEYCODE_BACK -> if (!open.back()) closePanel()
+            KeyEvent.KEYCODE_DPAD_LEFT -> open.left()
+            KeyEvent.KEYCODE_DPAD_RIGHT -> open.right()
             KeyEvent.KEYCODE_HOME -> {
                 closePanel()
                 lastKeyPress = SystemClock.elapsedRealtime()
@@ -131,32 +132,43 @@ class SleepService : AccessibilityService() {
     }
 
     private fun options(): List<PanelOption> = buildList {
-        if (timer.timer != null) add(choice(getString(R.string.cancel_timer)) { timer.cancel() })
+        if (timer.timer != null) add(choice(R.drawable.ic_cancel, getString(R.string.cancel_timer)) { timer.cancel() })
         add(endOfContentOption())
         preferences.durations.forEach { minutes ->
-            add(choice(minutes(minutes)) { timer.sleepIn(minutes) })
+            add(choice(R.drawable.ic_timer, minutes(minutes)) { timer.sleepIn(minutes) })
+        }
+        add(PanelOption(R.drawable.ic_custom, getString(R.string.custom_time), run = ::pickCustomTime))
+    }
+
+    private fun pickCustomTime() {
+        panel?.pickTime(preferences.customMinutes) { minutes ->
+            preferences.customMinutes = minutes
+            closePanel()
+            timer.sleepIn(minutes)
         }
     }
 
     private fun endOfContentOption(): PanelOption {
+        val icon = R.drawable.ic_content_end
         val label = getString(R.string.end_of_content)
         if (!playback.hasAccess()) {
-            return choice(label, getString(R.string.end_needs_access)) {
+            return choice(icon, label, getString(R.string.end_needs_access)) {
                 startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
         val current = playback.read()?.takeIf { it.state != Playback.State.STOPPED }
-            ?: return PanelOption(label, getString(R.string.end_nothing_playing), enabled = false) {}
+            ?: return PanelOption(icon, label, getString(R.string.end_nothing_playing), enabled = false) {}
         val detail = current.duration
             ?.let { getString(R.string.end_remaining, clock(it - current.position)) }
             ?: getString(R.string.end_estimated)
-        return choice(label, detail) { timer.sleepAtEndOfContent() }
+        return choice(icon, label, detail) { timer.sleepAtEndOfContent() }
     }
 
-    private fun choice(label: String, detail: String? = null, run: () -> Unit) = PanelOption(label, detail) {
-        closePanel()
-        run()
-    }
+    private fun choice(icon: Int, label: String, detail: String? = null, run: () -> Unit) =
+        PanelOption(icon, label, detail) {
+            closePanel()
+            run()
+        }
 
     private fun showTimer(current: SleepTimer.Timer?, noticeSeconds: Int?) {
         showStatus(current)
@@ -185,13 +197,16 @@ class SleepService : AccessibilityService() {
     }
 
     private fun showNotice() {
-        val text = text(18f, R.color.text)
+        val text = text(18f, R.color.text).apply { setIcon(R.drawable.ic_moon) }
         val view = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(24), dp(16), dp(24), dp(16))
             background = roundedBackground(getColor(R.color.panel))
             addView(text)
-            addView(text(14f, R.color.text_dim).apply { setText(R.string.notice_hint) })
+            addView(text(14f, R.color.text_dim).apply {
+                setText(R.string.notice_hint)
+                setPadding(dp(40), 0, 0, 0)
+            })
         }
         val layout = overlay(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.TOP)
         layout.x = view.dp(48)
@@ -220,12 +235,16 @@ class SleepService : AccessibilityService() {
         var instance: SleepService? = null
             private set
 
-        private val MOVE_KEYS = setOf(KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN)
+        /** Buttons that keep working while they are held down. */
+        private val MOVE_KEYS = setOf(
+            KeyEvent.KEYCODE_DPAD_UP,
+            KeyEvent.KEYCODE_DPAD_DOWN,
+            KeyEvent.KEYCODE_DPAD_LEFT,
+            KeyEvent.KEYCODE_DPAD_RIGHT,
+        )
 
         /** Buttons that the remote can't do without. */
         val RESERVED_KEYS = MOVE_KEYS + setOf(
-            KeyEvent.KEYCODE_DPAD_LEFT,
-            KeyEvent.KEYCODE_DPAD_RIGHT,
             KeyEvent.KEYCODE_DPAD_CENTER,
             KeyEvent.KEYCODE_ENTER,
             KeyEvent.KEYCODE_BACK,

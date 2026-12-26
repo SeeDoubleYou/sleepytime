@@ -11,6 +11,7 @@ import android.view.View
 import android.view.View.MeasureSpec
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.TextView
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,7 +44,7 @@ class SleepServiceTest {
     @Test
     fun `shortcut opens and closes the panel, and never reaches Netflix`() {
         assertTrue(press(NETFLIX))
-        assertEquals(listOf("When this ends", "15 minutes", "30 minutes", "60 minutes"), labels())
+        assertEquals(listOf("When this ends", "15 minutes", "30 minutes", "60 minutes", "Custom time"), labels())
         save("panel")
         assertTrue(press(NETFLIX))
         assertTrue(windows().isEmpty())
@@ -111,6 +112,50 @@ class SleepServiceTest {
     }
 
     @Test
+    fun `a custom time is set with the arrows and remembered`() {
+        openPicker()
+        assertTrue("45 minutes" in texts(windows().single()))
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        press(KeyEvent.KEYCODE_DPAD_RIGHT)
+        press(KeyEvent.KEYCODE_DPAD_UP)
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        assertTrue("49 minutes" in texts(windows().single()))
+        save("picker")
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertTrue(windows().isEmpty())
+        wait(minutes = 48, seconds = 45)
+        assertFalse(slept())
+        wait(seconds = 20)
+        assertTrue(slept())
+
+        openPicker()
+        assertTrue("49 minutes" in texts(windows().single()))
+    }
+
+    @Test
+    fun `back leaves the custom time without setting it`() {
+        openPicker()
+        press(KeyEvent.KEYCODE_BACK)
+        press(KeyEvent.KEYCODE_DPAD_UP)
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertTrue(windows().isEmpty())
+        wait(minutes = 46)
+        assertFalse(slept())
+        wait(minutes = 15)
+        assertTrue(slept())
+    }
+
+    @Test
+    fun `a custom time is at least one minute`() {
+        openPicker()
+        repeat(20) { press(KeyEvent.KEYCODE_DPAD_DOWN) }
+        press(KeyEvent.KEYCODE_DPAD_LEFT)
+        assertTrue("1 minute" in texts(windows().single()))
+        press(KeyEvent.KEYCODE_DPAD_UP)
+        assertTrue("5 minutes" in texts(windows().single()))
+    }
+
+    @Test
     fun `another button can be learned`() {
         var learned = 0
         service.learnKey = { learned = it }
@@ -123,7 +168,7 @@ class SleepServiceTest {
     fun `configured times are the ones offered`() {
         Preferences(service).durations = listOf(45, 16, 45)
         press(NETFLIX)
-        assertEquals(listOf("When this ends", "16 minutes", "45 minutes"), labels())
+        assertEquals(listOf("When this ends", "16 minutes", "45 minutes", "Custom time"), labels())
     }
 
     @Test
@@ -138,6 +183,16 @@ class SleepServiceTest {
         assertEquals(listOf(30, 60, 75), Preferences(activity).durations)
         find(root, "Add option").requestFocus()
         save("settings", root, 1920, 1080)
+        for ((name, id) in listOf("banner" to R.drawable.banner, "icon" to R.drawable.icon)) {
+            val picture = ImageView(activity).apply { setImageResource(id) }
+            save(name, picture, picture.drawable.intrinsicWidth, picture.drawable.intrinsicHeight)
+        }
+    }
+
+    private fun openPicker() {
+        press(NETFLIX)
+        repeat(4) { press(KeyEvent.KEYCODE_DPAD_DOWN) }
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
     }
 
     /** Sends a press and a release, and returns whether the service took both. */
@@ -161,9 +216,10 @@ class SleepServiceTest {
 
     private fun labels() = texts(windows().single()).drop(2).filter { it.first().isDigit() || it in CHOICES }
 
-    private fun texts(view: View): List<String> = when (view) {
-        is TextView -> listOf(view.text.toString())
-        is ViewGroup -> (0 until view.childCount).flatMap { texts(view.getChildAt(it)) }
+    private fun texts(view: View): List<String> = when {
+        view.visibility != View.VISIBLE -> emptyList()
+        view is TextView -> listOf(view.text.toString())
+        view is ViewGroup -> (0 until view.childCount).flatMap { texts(view.getChildAt(it)) }
         else -> emptyList()
     }
 
@@ -193,6 +249,6 @@ class SleepServiceTest {
 
     private companion object {
         const val NETFLIX = KeyEvent.KEYCODE_BUTTON_4
-        val CHOICES = setOf("Cancel timer", "When this ends")
+        val CHOICES = setOf("Cancel timer", "When this ends", "Custom time")
     }
 }

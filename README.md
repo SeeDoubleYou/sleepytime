@@ -5,6 +5,7 @@ whatever is playing:
 
 - **When this ends** sleeps at the end of the current video or movie
 - **15, 30 or 60 minutes**, a list you can change in the app
+- **Custom time**, set with the arrows on the remote
 - **Cancel timer**, while one is running
 
 Sleeping is the same as a short press on the power button. The TV turns off too if HDMI-CEC is on. Ten seconds before

@@ -59,6 +59,12 @@ class SettingsActivity : Activity() {
     private fun render(focus: String? = null) {
         content.removeAllViews()
 
+        content.addView(text(24f, R.color.text).apply {
+            setText(R.string.app_name)
+            setIcon(R.drawable.ic_moon)
+            setPadding(dp(16), 0, dp(16), 0)
+        })
+
         header(R.string.settings_setup)
         val serviceOn = SleepService.instance != null
         setupRow(R.string.settings_button_access, serviceOn, Settings.ACTION_ACCESSIBILITY_SETTINGS)

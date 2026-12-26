@@ -7,6 +7,9 @@
     <string name="status_countdown">Sleeping in %1$s</string>
     <string name="status_end">Sleeping when this ends</string>
     <string name="cancel_timer">Cancel timer</string>
+    <string name="custom_time">Custom time</string>
+    <string name="picker_time">Sleeps at %1$s</string>
+    <string name="picker_hint">Up and down change it by 5 minutes, left and right by 1. Press OK to start.</string>
     <string name="end_of_content">When this ends</string>
     <string name="end_nothing_playing">Nothing is playing</string>
     <string name="end_needs_access">Needs media access, open settings</string>
