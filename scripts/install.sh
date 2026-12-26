@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Installs Sleepytime on a Google TV device and gives it the access it needs.
-# Usage: scripts/install.sh 192.168.1.50:5555 [path/to/sleepytime.apk]
+# Usage: install.sh 192.168.1.50:40271 [path/to/app.apk]
 set -euo pipefail
 
-device=${1:?Usage: scripts/install.sh <ip:port> [apk]}
-apk=${2:-app/build/outputs/apk/debug/app-debug.apk}
+device=${1:?Usage: install.sh <ip:port> [apk]}
+apk=${2:-sleepytime.apk}
 package=dev.seedoubleyou.sleepytime
 service=$package/$package.SleepService
 listener=$package/$package.MediaAccessService

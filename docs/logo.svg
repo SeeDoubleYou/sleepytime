@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Sleepytime">
+  <rect width="108" height="108" rx="24" fill="#171B21"/>
+  <path fill="#9DB4C8" d="M80,64A29,29 0 1,1 44,28A24,24 0 0,0 80,64z"/>
+  <path fill="#E3E5E8" d="M69,26Q69,34 77,34Q69,34 69,42Q69,34 61,34Q69,34 69,26zM82,44.5Q82,49 86.5,49Q82,49 82,53.5Q82,49 77.5,49Q82,49 82,44.5z"/>
+</svg>
