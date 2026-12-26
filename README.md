@@ -5,14 +5,14 @@
 <h1 align="center">Sleepytime</h1>
 
 <p align="center">
-  A sleep timer for Google TV, on the Netflix button of your remote.<br>
+  A sleep timer for Google TV, on the remote button you never use.<br>
   <a href="https://seedoubleyou.dev/sleepytime/">Project page</a> ·
   <a href="docs/download">Download</a>
 </p>
 
 ![The sleep timer panel over a video, with the options When this ends, 15, 30 and 60 minutes, and Custom time](docs/images/screen.png)
 
-Press the Netflix button while you're watching, and a panel slides in from the right:
+Press the Netflix button, or any other button you choose, while you're watching. A panel slides in from the right:
 
 - **When this ends** turns the TV off at the end of the current video or movie.
 - **15, 30 or 60 minutes** is a list you can change in the app.
@@ -60,14 +60,20 @@ Sleepytime isn't in the Play Store, so you install it from a computer on the sam
 
 6. **Press the Netflix button.** You can turn Wireless debugging off again.
 
-Open Sleepytime on the TV to change the times or to pick another button. To update, run step 5 with the new files. Your
-settings stay as they are.
+To update, run step 5 with the new files. Your settings stay as they are.
+
+## Choose your button
+
+Open Sleepytime on the TV, select "Button that opens the sleep timer", and press the button you want to use. Its old job
+is then switched off. The arrows, OK, Back, Home, power and volume can't be chosen.
+
+You can change the list of times in the same place.
 
 ## If something doesn't work
 
 - **The TV stays on:** turn on HDMI-CEC on both the Chromecast and the TV. TV makers call it Anynet+, Bravia Sync,
   Simplink and so on.
-- **Netflix still opens:** check that "Remote button and sleep" is on in the app. Another app that remaps buttons may
+- **The button still opens its own app:** check that "Remote button and sleep" is on in the app. Another app that remaps buttons may
   also be taking it. You can choose a different button in the app.
 - **Pairing hangs:** close the code screen on the TV, open it again and use the new code and port.
 

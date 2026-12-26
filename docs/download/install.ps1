@@ -33,4 +33,4 @@ Invoke-Adb -s $Device shell settings put secure enabled_accessibility_services (
 Invoke-Adb -s $Device shell settings put secure accessibility_enabled 1 | Out-Null
 Invoke-Adb -s $Device shell cmd notification allow_listener $listener | Out-Null
 
-Write-Host "Done. Press the Netflix button to open the sleep timer."
+Write-Host "Done. Press the Netflix button to open the sleep timer. Open Sleepytime on the TV to choose another button."

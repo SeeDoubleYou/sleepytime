@@ -25,9 +25,11 @@
     <string name="state_on">On</string>
     <string name="state_off">Off, press to open system settings</string>
     <string name="open_settings_failed">This device has no screen for that. Use the install script instead.</string>
-    <string name="settings_shortcut">Shortcut button</string>
+    <string name="settings_shortcut">Button that opens the sleep timer</string>
     <string name="shortcut_netflix">Netflix button</string>
-    <string name="shortcut_learn">Press the button you want to use, or Back to stop</string>
+    <string name="shortcut_youtube">YouTube button</string>
+    <string name="shortcut_change">Press OK to choose another button</string>
+    <string name="shortcut_learn">Now press the button you want to use\nBack keeps the current one</string>
     <string name="shortcut_needs_service">Turn on \"Remote button and sleep\" first</string>
     <string name="settings_durations">Timer options</string>
     <string name="add_duration">Add option</string>

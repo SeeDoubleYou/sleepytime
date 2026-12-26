@@ -243,8 +243,9 @@ class SleepService : AccessibilityService() {
             KeyEvent.KEYCODE_DPAD_RIGHT,
         )
 
-        /** Buttons that the remote can't do without. */
+        /** Buttons that the remote can't do without, and the code that all unknown buttons share. */
         val RESERVED_KEYS = MOVE_KEYS + setOf(
+            KeyEvent.KEYCODE_UNKNOWN,
             KeyEvent.KEYCODE_DPAD_CENTER,
             KeyEvent.KEYCODE_ENTER,
             KeyEvent.KEYCODE_BACK,

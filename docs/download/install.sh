@@ -22,4 +22,4 @@ adb -s "$device" shell settings put secure enabled_accessibility_services "${oth
 adb -s "$device" shell settings put secure accessibility_enabled 1
 adb -s "$device" shell cmd notification allow_listener "$listener"
 
-echo "Done. Press the Netflix button to open the sleep timer."
+echo "Done. Press the Netflix button to open the sleep timer. Open Sleepytime on the TV to choose another button."

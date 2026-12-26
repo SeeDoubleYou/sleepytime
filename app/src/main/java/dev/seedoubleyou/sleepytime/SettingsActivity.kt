@@ -65,24 +65,37 @@ class SettingsActivity : Activity() {
             setPadding(dp(16), 0, dp(16), 0)
         })
 
+        val buttonAccess = SleepService.instance != null
+        val mediaAccess = PlaybackReader(this).hasAccess()
+        val isSetUp = buttonAccess && mediaAccess
+        if (!isSetUp) setupSection(buttonAccess, mediaAccess)
+        shortcutSection()
+        durationsSection()
+        if (isSetUp) setupSection(buttonAccess, mediaAccess)
+
+        focus?.let { content.findViewWithTag<View>(it)?.requestFocus() }
+    }
+
+    private fun setupSection(buttonAccess: Boolean, mediaAccess: Boolean) {
         header(R.string.settings_setup)
-        val serviceOn = SleepService.instance != null
-        setupRow(R.string.settings_button_access, serviceOn, Settings.ACTION_ACCESSIBILITY_SETTINGS)
-        setupRow(
-            R.string.settings_media_access,
-            PlaybackReader(this).hasAccess(),
-            Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS,
-        )
+        setupRow(R.string.settings_button_access, buttonAccess, Settings.ACTION_ACCESSIBILITY_SETTINGS)
+        setupRow(R.string.settings_media_access, mediaAccess, Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+    }
 
+    private fun shortcutSection() {
         header(R.string.settings_shortcut)
-        val shortcut = if (learning) getString(R.string.shortcut_learn) else keyName(preferences.shortcutKeyCode)
-        content.addView(button(shortcut, TAG_SHORTCUT) { startLearning() }, fullWidth())
+        val label = if (learning) {
+            getString(R.string.shortcut_learn)
+        } else {
+            "${keyName(preferences.shortcutKeyCode)}\n${getString(R.string.shortcut_change)}"
+        }
+        content.addView(button(label, TAG_SHORTCUT) { startLearning() }, fullWidth())
+    }
 
+    private fun durationsSection() {
         header(R.string.settings_durations)
         preferences.durations.forEach(::durationRow)
         content.addView(button(getString(R.string.add_duration), TAG_ADD) { addDuration() }, fullWidth())
-
-        focus?.let { content.findViewWithTag<View>(it)?.requestFocus() }
     }
 
     private fun header(title: Int) {
@@ -160,10 +173,12 @@ class SettingsActivity : Activity() {
         render(focus = "$added/5")
     }
 
-    private fun keyName(key: Int): String =
-        if (key == Preferences.NETFLIX_KEY_CODE) getString(R.string.shortcut_netflix)
-        else KeyEvent.keyCodeToString(key).removePrefix("KEYCODE_").replace('_', ' ').lowercase()
+    private fun keyName(key: Int): String = when (key) {
+        Preferences.NETFLIX_KEY_CODE -> getString(R.string.shortcut_netflix)
+        Preferences.YOUTUBE_KEY_CODE -> getString(R.string.shortcut_youtube)
+        else -> KeyEvent.keyCodeToString(key).removePrefix("KEYCODE_").replace('_', ' ').lowercase()
             .replaceFirstChar { it.uppercase() }
+    }
 
     private fun button(label: String, tag: String? = null, run: () -> Unit) = TextView(this).apply {
         text = label
